@@ -1,0 +1,43 @@
+name: Update banner
+
+# Regenerates assets/banner-*.svg whenever the config, photo or script changes.
+on:
+  push:
+    paths:
+      - "config.json"
+      - "assets/photo.*"
+      - "assets/ascii-custom.txt"
+      - "assets/fonts/**"
+      - "scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Generate banner
+        run: python scripts/generate_banner.py
+
+      - name: Commit updated banner
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/banner-light.svg assets/banner-dark.svg assets/ascii.txt
+          if git diff --cached --quiet; then
+            echo "Banner unchanged."
+          else
+            git commit -m "chore: regenerate banner"
+            git push
+          fi
