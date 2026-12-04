@@ -1,5 +1,13 @@
 ## Hi there 👋
 
+<div align="center">
+  <a href="https://linkedin.com/in/usernamekamu">
+    <img src="./banner.svg" alt="Header Banner" width="100%" />
+  </a>
+  <br /><br />
+  <img src="./daily.svg" alt="Daily Status" width="100%" />
+</div>
+
 <!--
 **rafi-muhammad/rafi-muhammad** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
