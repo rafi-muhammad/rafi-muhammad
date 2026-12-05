@@ -11,33 +11,122 @@
   "bio": "Information Systems graduate from Telkom University and a BNSP-certified web developer. I build products end to end: responsive React & Vue interfaces, Laravel, Django & FastAPI backends, clean databases, and the deployment in between. Lately I've been shipping AI features too, like YOLOv8 road-damage detection served through a FastAPI microservice.",
   "location": "JAKARTA BARAT, ID",
   "website": "rafi-muhammad.github.io",
+  "website_url": "https://rafi-muhammad.github.io/",
   "tech_row_1": [
-    "Laravel",
-    "React",
-    "Node.js · Express",
-    "Python",
-    "Django",
-    "FastAPI",
-    "PHP",
-    "JavaScript",
-    "Tailwind CSS",
-    "PostgreSQL",
-    "MySQL",
-    "Docker"
+    {
+      "name": "Laravel",
+      "icon": "laravel"
+    },
+    {
+      "name": "React",
+      "icon": "react"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "Express",
+      "icon": "express"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "Django",
+      "icon": "django"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi"
+    },
+    {
+      "name": "PHP",
+      "icon": "php"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "tailwindcss"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "MySQL",
+      "icon": "mysql"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "YOLOv8",
+      "icon": "generic-vision"
+    }
   ],
   "tech_row_2": [
-    "TypeScript",
-    "Vue · Nuxt",
-    "REST API",
-    "GraphQL",
-    "Vite",
-    "SQLite",
-    "Vitest",
-    "Playwright",
-    "YOLOv8",
-    "Power BI",
-    "Git · GitHub Actions",
-    "Linux · Nginx"
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "Vue.js",
+      "icon": "vuedotjs"
+    },
+    {
+      "name": "Nuxt",
+      "icon": "nuxtdotjs"
+    },
+    {
+      "name": "REST API",
+      "icon": "generic-api"
+    },
+    {
+      "name": "GraphQL",
+      "icon": "graphql"
+    },
+    {
+      "name": "Vite",
+      "icon": "vite"
+    },
+    {
+      "name": "SQLite",
+      "icon": "sqlite"
+    },
+    {
+      "name": "Vitest",
+      "icon": "vitest"
+    },
+    {
+      "name": "Playwright",
+      "icon": "generic-test"
+    },
+    {
+      "name": "Power BI",
+      "icon": "generic-chart"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    },
+    {
+      "name": "GitHub Actions",
+      "icon": "githubactions"
+    },
+    {
+      "name": "Linux",
+      "icon": "linux"
+    },
+    {
+      "name": "Nginx",
+      "icon": "nginx"
+    }
   ],
   "photo": "assets/photo.png",
   "ascii_text_file": "",

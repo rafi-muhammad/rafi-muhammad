@@ -27,6 +27,7 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
 BOLD = os.path.join(FONTS, "Inter-ExtraBold.ttf")
+SEMI = os.path.join(FONTS, "Inter-SemiBold.ttf")
 SANS = os.path.join(FONTS, "Inter-Regular.ttf")
 MONO = os.path.join(FONTS, "JetBrainsMono-Regular.ttf")
 
@@ -155,9 +156,11 @@ def load_ascii(cfg: dict) -> tuple[list[str], list[list[str | None]] | None]:
             return [l.rstrip() for l in f], None
     photo = find_photo(cfg)
     if not photo:
-        print("! No photo found in assets; the portrait frame will be empty.")
+        print("! No photo found in assets/ — the portrait frame will be empty.")
         return [], None
     lines, colors = photo_to_ascii(photo, cfg)
+    with open(os.path.join(ROOT, "assets", "ascii.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(l.rstrip() for l in lines) + "\n")
     return lines, (colors if cfg.get("ascii_color", True) else None)
 
 
@@ -264,28 +267,69 @@ def sparkle(cx: float, cy: float, r: float, color: str, delay: float) -> str:
             f'animation:twinkle 2.8s ease-in-out {delay}s infinite"/>')
 
 
-def marquee_row(items: list[str], y: float, theme: dict, speed: float, reverse: bool) -> tuple[str, str]:
-    size, ph, gap, padx = 12.5, 30, 10, 14
-    pills, x = [], 0.0
+_ICONS: dict | None = None
+
+
+def tech_icons() -> dict:
+    global _ICONS
+    if _ICONS is None:
+        path = os.path.join(ROOT, "assets", "icons", "tech-icons.json")
+        _ICONS = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    return _ICONS
+
+
+def icon_color(hex_color: str, theme: dict) -> str:
+    """Brand colour, unless it would vanish on the pill background."""
+    if hex_color == "primary":
+        return theme["primary"]
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    dark_theme = theme["pill"].lower() not in ("#ffffff", "#fff")
+    if dark_theme and lum < 0.22:
+        return theme["text"]
+    if not dark_theme and lum > 0.7:
+        return theme["text"]
+    return hex_color
+
+
+def marquee_row(items: list, y: float, theme: dict, speed: float, reverse: bool) -> tuple[str, str, dict]:
+    """items: "Name" or {"name": "Laravel", "icon": "laravel"} (icon = key in tech-icons.json)."""
+    size, ph, gap, padx, isz = 12.5, 30, 10, 12, 15
+    icons = tech_icons()
+    pills, x, used = [], 0.0, {}
     for it in items:
-        w = text_width(MONO, it, size) + padx * 2 + 14
-        pills.append((x, w, it))
+        name = it["name"] if isinstance(it, dict) else it
+        icon = it.get("icon") if isinstance(it, dict) else None
+        icon = icon if icon in icons else None
+        if icon:
+            used[icon] = icons[icon]
+        w = text_width(MONO, name, size) + padx * 2 + (isz + 8 if icon else 14)
+        pills.append((x, w, name, icon))
         x += w + gap
     set_w = x
+
     def render(offset: float) -> str:
         out = []
-        for px, w, it in pills:
+        for px, w, name, icon in pills:
             X = px + offset
-            out.append(
-                f'<rect x="{X:.1f}" y="{y}" width="{w:.1f}" height="{ph}" rx="{ph / 2}" class="pill"/>'
-                f'<circle cx="{X + padx + 3:.1f}" cy="{y + ph / 2}" r="3.2" class="pilldot"/>'
-                f'<text x="{X + padx + 14:.1f}" y="{y + ph / 2 + 4.3:.1f}" class="pilltext">{escape(it)}</text>')
+            out.append(f'<rect x="{X:.1f}" y="{y}" width="{w:.1f}" height="{ph}" rx="{ph / 2}" class="pill"/>')
+            if icon:
+                col = icon_color(icons[icon]["hex"], theme)
+                out.append(f'<use href="#ic-{icon}" x="{X + padx:.1f}" y="{y + (ph - isz) / 2:.1f}" '
+                           f'width="{isz}" height="{isz}" fill="{col}"/>')
+                tx = X + padx + isz + 8
+            else:
+                out.append(f'<circle cx="{X + padx + 3:.1f}" cy="{y + ph / 2}" r="3.2" class="pilldot"/>')
+                tx = X + padx + 14
+            out.append(f'<text x="{tx:.1f}" y="{y + ph / 2 + 4.3:.1f}" class="pilltext">{escape(name)}</text>')
         return "".join(out)
     frm, to = (-set_w, 0) if reverse else (0, -set_w)
     dur = set_w / speed
     g = (f'<g><animateTransform attributeName="transform" type="translate" from="{frm} 0" to="{to} 0" '
          f'dur="{dur:.1f}s" repeatCount="indefinite"/>{render(0)}{render(set_w)}{render(2 * set_w)}</g>')
-    return g, "".join(items)
+    names = "".join(p[2] for p in pills)
+    return g, names, used
 
 
 # ---------------------------------------------------------------- the svg --
@@ -318,8 +362,10 @@ def build_svg(cfg: dict, t: dict, portrait: str, portrait_chars: str) -> str:
     squig_len = last_w * 1.35
 
     role_defs, role_svg = typing_svg(roles, RIGHT_X + 24, y_role, 17)
-    row1, chars1 = marquee_row(cfg.get("tech_row_1", []), 438, t, 34, False)
-    row2, chars2 = marquee_row(cfg.get("tech_row_2", []), 478, t, 28, True)
+    row1, chars1, ic1 = marquee_row(cfg.get("tech_row_1", []), 438, t, 34, False)
+    row2, chars2, ic2 = marquee_row(cfg.get("tech_row_2", []), 478, t, 28, True)
+    symbols = "".join(f'<symbol id="ic-{k}" viewBox="0 0 24 24"><path d="{v['path']}"/></symbol>'
+                      for k, v in {**ic1, **ic2}.items())
 
     fx, fy, fw, fh = FRAME
     sparkles = "".join([
@@ -383,6 +429,7 @@ def build_svg(cfg: dict, t: dict, portrait: str, portrait_chars: str) -> str:
 <clipPath id="card"><rect width="{W}" height="{H}" rx="22"/></clipPath>
 <clipPath id="frameClip"><rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="16"/></clipPath>
 {role_defs}
+{symbols}
 </defs>
 <g clip-path="url(#card)">
 <rect width="{W}" height="{H}" fill="{t['background']}"/>
@@ -436,7 +483,7 @@ def main() -> None:
         out = os.path.join(ROOT, "assets", f"banner-{mode}.svg")
         with open(out, "w", encoding="utf-8") as f:
             f.write(svg)
-        print(f"[OK] {os.path.relpath(out, ROOT)}  ({len(svg) // 1024} KB)")
+        print(f"✓ {os.path.relpath(out, ROOT)}  ({len(svg) // 1024} KB)")
 
 
 if __name__ == "__main__":
