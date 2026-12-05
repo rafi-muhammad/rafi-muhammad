@@ -27,7 +27,6 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
 BOLD = os.path.join(FONTS, "Inter-ExtraBold.ttf")
-SEMI = os.path.join(FONTS, "Inter-SemiBold.ttf")
 SANS = os.path.join(FONTS, "Inter-Regular.ttf")
 MONO = os.path.join(FONTS, "JetBrainsMono-Regular.ttf")
 
@@ -156,7 +155,7 @@ def load_ascii(cfg: dict) -> tuple[list[str], list[list[str | None]] | None]:
             return [l.rstrip() for l in f], None
     photo = find_photo(cfg)
     if not photo:
-        print("! No photo found in assets/ — the portrait frame will be empty.")
+        print("! No photo found in assets; the portrait frame will be empty.")
         return [], None
     lines, colors = photo_to_ascii(photo, cfg)
     return lines, (colors if cfg.get("ascii_color", True) else None)

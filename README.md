@@ -12,6 +12,13 @@
   <a href="https://wa.me/6281911691793"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/whatsapp-dark.svg"><img src="./assets/connect/whatsapp-light.svg" alt="WhatsApp" width="24%"></picture></a>
 </p>
 
+<a href="https://github.com/rafi-muhammad">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
+    <img src="./assets/stats-light.svg" alt="GitHub contributions in the last 12 months" width="100%">
+  </picture>
+</a>
+
 <a href="https://laporpak.id/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/laporpak-dark.svg">

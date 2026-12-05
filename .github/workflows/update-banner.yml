@@ -11,6 +11,8 @@ on:
       - "assets/fonts/**"
       - "scripts/**"
   workflow_dispatch:
+  schedule:
+    - cron: "0 17 * * *"   # every day at 00:00 WIB
 
 permissions:
   contents: write
@@ -32,15 +34,20 @@ jobs:
         run: |
           python scripts/generate_banner.py
           python scripts/generate_sections.py
+          python scripts/generate_stats.py
+        env:
+          # Optional: add a secret GH_STATS_TOKEN (PAT with read:user) to include private contributions
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Commit updated banner
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/banner-light.svg assets/banner-dark.svg assets/connect assets/projects/*.svg
+          git add assets/banner-light.svg assets/banner-dark.svg assets/connect assets/projects/*.svg assets/stats-light.svg assets/stats-dark.svg
+          if [ -f assets/stats.json ]; then git add assets/stats.json; fi
           if git diff --cached --quiet; then
             echo "Banner unchanged."
           else
-            git commit -m "chore: regenerate profile graphics"
+            git commit -m "chore: update profile graphics & GitHub stats"
             git push
           fi

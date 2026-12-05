@@ -11,7 +11,6 @@
   "bio": "Information Systems graduate from Telkom University and a BNSP-certified web developer. I build products end to end: responsive React & Vue interfaces, Laravel, Django & FastAPI backends, clean databases, and the deployment in between. Lately I've been shipping AI features too, like YOLOv8 road-damage detection served through a FastAPI microservice.",
   "location": "JAKARTA BARAT, ID",
   "website": "rafi-muhammad.github.io",
-  "website_url": "https://rafi-muhammad.github.io/",
   "tech_row_1": [
     "Laravel",
     "React",
@@ -194,5 +193,6 @@
       "cta": "open portfolio",
       "url": "https://rafi-muhammad.github.io/"
     }
-  ]
+  ],
+  "github_username": "rafi-muhammad"
 }
