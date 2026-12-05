@@ -1,2 +1,3 @@
 fonttools[woff]>=4.50
+Brotli>=1.1.0
 Pillow>=10.0

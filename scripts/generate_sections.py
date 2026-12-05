@@ -272,7 +272,7 @@ def main() -> None:
             path = os.path.join(ROOT, "assets", "projects", f"{p['id']}-{mode}.svg")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(project_svg(p, t, i, len(projects)))
-    print(f"✓ {len(cfg.get('connect', []))} connect buttons, {len(cfg.get('projects', []))} project cards (light + dark)")
+    print(f"[OK] {len(cfg.get('connect', []))} connect buttons, {len(cfg.get('projects', []))} project cards (light + dark)")
 
 
 if __name__ == "__main__":

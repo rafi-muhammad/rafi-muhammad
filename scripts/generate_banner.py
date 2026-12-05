@@ -159,8 +159,6 @@ def load_ascii(cfg: dict) -> tuple[list[str], list[list[str | None]] | None]:
         print("! No photo found in assets/ — the portrait frame will be empty.")
         return [], None
     lines, colors = photo_to_ascii(photo, cfg)
-    with open(os.path.join(ROOT, "assets", "ascii.txt"), "w", encoding="utf-8") as f:
-        f.write("\n".join(l.rstrip() for l in lines) + "\n")
     return lines, (colors if cfg.get("ascii_color", True) else None)
 
 
@@ -439,7 +437,7 @@ def main() -> None:
         out = os.path.join(ROOT, "assets", f"banner-{mode}.svg")
         with open(out, "w", encoding="utf-8") as f:
             f.write(svg)
-        print(f"✓ {os.path.relpath(out, ROOT)}  ({len(svg) // 1024} KB)")
+        print(f"[OK] {os.path.relpath(out, ROOT)}  ({len(svg) // 1024} KB)")
 
 
 if __name__ == "__main__":
