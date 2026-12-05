@@ -27,7 +27,9 @@ git push -u origin main
 | Daftar tech yang bergulir | `tech_row_1` dan `tech_row_2` di `config.json` |
 | Foto wajah | `assets/photo.png` (ilustrasimu, latar doodle sudah dihapus). Kalau ganti, timpa file ini |
 | Warna | `light` dan `dark` di `config.json` (`primary` = biru, `secondary` = kuning) |
-| Link saat kartu diklik & isi di bawah kartu | `README.md` |
+| Tombol Let's Connect (teks & link) | `connect` di `config.json`, lalu samakan link-nya di `README.md` |
+| Proyek (judul, deskripsi, tag, link) | `projects` di `config.json`, lalu samakan link-nya di `README.md` |
+| Foto proyek | Taruh gambar di `assets/projects/img/`, lalu daftarkan di `images` proyeknya. Dua gambar atau lebih akan tampil sebagai slideshow |
 
 Setelah kamu push perubahan `config.json` atau foto, **GitHub Action** (`.github/workflows/update-banner.yml`) akan membuat ulang `banner-light.svg` dan `banner-dark.svg` secara otomatis dalam sekitar 1 menit. Kamu tidak perlu menjalankan apa pun di komputermu.
 
@@ -38,6 +40,7 @@ Kalau mau generate di komputer sendiri:
 ```bash
 pip install -r scripts/requirements.txt
 python scripts/generate_banner.py
+python scripts/generate_sections.py
 ```
 
 ## 3. Tips foto agar ASCII-nya bagus
@@ -62,9 +65,13 @@ python scripts/generate_banner.py
 │   ├── banner-dark.svg        ← hasil generate (mode gelap)
 │   ├── photo.png              ← ilustrasi wajah (latar transparan)
 │   ├── ascii.txt              ← hasil konversi ASCII terakhir
+│   ├── connect/               ← tombol terminal Let's Connect (hasil generate)
+│   ├── projects/              ← kartu proyek (hasil generate)
+│   │   └── img/               ← screenshot/mockup proyek
 │   └── fonts/                 ← Inter, JetBrains Mono (lisensi OFL)
 ├── scripts/
 │   ├── generate_banner.py
+│   ├── generate_sections.py   ← membuat tombol connect & kartu proyek
 │   └── requirements.txt
 └── .github/workflows/update-banner.yml
 ```
@@ -81,3 +88,9 @@ Semua animasi ada di dalam SVG (CSS + SMIL), jadi tetap jalan saat ditampilkan G
 - titik hijau berdenyut dan bintang kecil berkelip
 
 Pengunjung yang mengaktifkan *reduce motion* di perangkatnya akan melihat versi diam.
+
+## Kenapa link ada di dua tempat?
+
+GitHub hanya mengizinkan satu link per gambar. Karena itu setiap tombol dan kartu proyek adalah gambar terpisah, dan link-nya ditulis di `README.md` (tag `<a href>`). `config.json` hanya mengatur tampilan gambarnya. Kalau mengganti link, ubah di keduanya.
+
+WhatsApp memakai link `wa.me/...`. Nomornya tidak tertulis di tombol, tapi tetap terlihat saat link diarahkan kursor. Kalau punya WhatsApp Business, ganti dengan link pesan `wa.me/message/XXXX` supaya nomornya tersembunyi.

@@ -7,7 +7,7 @@
 .mono{font-family:'RMono',monospace}
 .meta{font:12.5px 'RMono',monospace;letter-spacing:1.4px;fill:#6b665c}
 .greet{font:15px 'RMono',monospace;fill:#6b665c}
-.name{font-family:'RBold',Inter,Arial,sans-serif;font-weight:800;letter-spacing:-1.6px;fill:#17171c}
+.name{font-family:'RBold',Inter,Arial,sans-serif;letter-spacing:-1.6px;fill:#17171c}
 .last{fill:#2a4fd8}
 .prompt{font:17px 'RMono',monospace;fill:#f4b92f}
 .role{font:17px 'RMono',monospace;fill:#17171c}

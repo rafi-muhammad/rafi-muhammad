@@ -57,7 +57,8 @@
     "border": "#17171c",
     "primary": "#2a4fd8",
     "secondary": "#f4b92f",
-    "pill": "#ffffff"
+    "pill": "#ffffff",
+    "terminal": "#17171c"
   },
   "dark": {
     "background": "#10131c",
@@ -69,7 +70,8 @@
     "border": "#e9e4d8",
     "primary": "#7e9bff",
     "secondary": "#f4b92f",
-    "pill": "#171b27"
+    "pill": "#171b27",
+    "terminal": "#1a1f2c"
   },
   "ascii_color": true,
   "ascii_line_boost": 0.6,
@@ -77,5 +79,120 @@
   "ascii_palette_size": 20,
   "ascii_color_darken": 0.85,
   "ascii_color_ramp": "@%#*+=",
-  "ascii_tile_opacity": 0.38
+  "ascii_tile_opacity": 0.38,
+  "connect": [
+    {
+      "id": "portfolio",
+      "label": "portfolio",
+      "command": "open portfolio",
+      "output": "rafi-muhammad.github.io",
+      "url": "https://rafi-muhammad.github.io/",
+      "accent": "#2a4fd8"
+    },
+    {
+      "id": "linkedin",
+      "label": "linkedin",
+      "command": "open linkedin",
+      "output": "in/rafimuhmd",
+      "url": "https://www.linkedin.com/in/rafimuhmd",
+      "accent": "#0a66c2"
+    },
+    {
+      "id": "email",
+      "label": "email",
+      "command": "mail rafi",
+      "output": "rafimuhammad.work@gmail.com",
+      "url": "mailto:rafimuhammad.work@gmail.com",
+      "accent": "#f4b92f"
+    },
+    {
+      "id": "whatsapp",
+      "label": "whatsapp",
+      "command": "chat whatsapp",
+      "output": "say hi, i reply fast :)",
+      "url": "https://wa.me/6281911691793",
+      "accent": "#25d366"
+    }
+  ],
+  "projects": [
+    {
+      "id": "laporpak",
+      "title": "LaporPak!",
+      "kind": "LIVE",
+      "subtitle": "Road damage reporting with AI",
+      "description": "A Progressive Web App where citizens report damaged city roads. Every photo is classified automatically (crack, patch or pothole) by a YOLOv8m model trained on 6,559 images, served from a FastAPI microservice on Hugging Face Spaces, then pinned to an interactive map and an admin dashboard.",
+      "tags": [
+        "Laravel",
+        "YOLOv8m",
+        "FastAPI",
+        "PWA",
+        "MySQL"
+      ],
+      "images": [
+        "assets/projects/img/laporpak_1.jpg",
+        "assets/projects/img/laporpak_2.jpg"
+      ],
+      "cta": "open laporpak.id",
+      "url": "https://laporpak.id/"
+    },
+    {
+      "id": "wealthdash",
+      "title": "WealthDash",
+      "kind": "REPO",
+      "subtitle": "Privacy-first personal finance",
+      "description": "A privacy-first, offline-first finance app built as a fullstack monorepo. Track cash flow across multiple wallets, net worth and stock P&L, plan monthly budgets and export to spreadsheets, while every transaction stays local in SQLite. Covered by Vitest and Playwright tests.",
+      "tags": [
+        "React 19",
+        "TypeScript",
+        "Express",
+        "SQLite",
+        "Vitest",
+        "Playwright"
+      ],
+      "images": [
+        "assets/projects/img/wealthdash.jpg"
+      ],
+      "cta": "git clone wealthdash",
+      "url": "https://github.com/rafi-muhammad/Wealthdash"
+    },
+    {
+      "id": "resep-ibu",
+      "title": "Resep Ibu",
+      "kind": "REPO",
+      "subtitle": "Indonesian home-cooking recipes",
+      "description": "A recipe platform for authentic Indonesian home cooking: search and category filters, step-by-step instructions, saved favourites and recipe sharing, plus an admin panel to manage recipes, incoming messages and user accounts.",
+      "tags": [
+        "React 19",
+        "TypeScript",
+        "Tailwind",
+        "Laravel",
+        "REST API",
+        "MySQL"
+      ],
+      "images": [
+        "assets/projects/img/resep_ibu_1.jpg",
+        "assets/projects/img/resep_ibu_2.jpg"
+      ],
+      "cta": "git clone resep-ibu",
+      "url": "https://github.com/rafi-muhammad/resep-ibu"
+    },
+    {
+      "id": "starbucks",
+      "title": "Starbucks Insights",
+      "kind": "DASHBOARD",
+      "subtitle": "Beverage nutrition analytics",
+      "description": "An interactive Power BI dashboard that breaks down calories, sugar, caffeine and category mix across the Starbucks menu, with filters for protein range and milk type to compare drinks side by side.",
+      "tags": [
+        "Power BI",
+        "Excel",
+        "Data Viz",
+        "Data Cleaning"
+      ],
+      "images": [
+        "assets/projects/img/starbucks.jpg"
+      ],
+      "cta": "open portfolio",
+      "url": "https://rafi-muhammad.github.io/"
+    }
+  ]
 }

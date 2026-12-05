@@ -1,4 +1,4 @@
-name: Update banner
+name: Update profile graphics
 
 # Regenerates assets/banner-*.svg whenever the config, photo or script changes.
 on:
@@ -7,6 +7,7 @@ on:
       - "config.json"
       - "assets/photo.*"
       - "assets/ascii-custom.txt"
+      - "assets/projects/img/**"
       - "assets/fonts/**"
       - "scripts/**"
   workflow_dispatch:
@@ -27,17 +28,19 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements.txt
 
-      - name: Generate banner
-        run: python scripts/generate_banner.py
+      - name: Generate banner, connect buttons & project cards
+        run: |
+          python scripts/generate_banner.py
+          python scripts/generate_sections.py
 
       - name: Commit updated banner
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/banner-light.svg assets/banner-dark.svg assets/ascii.txt
+          git add assets/banner-light.svg assets/banner-dark.svg assets/ascii.txt assets/connect assets/projects/*.svg
           if git diff --cached --quiet; then
             echo "Banner unchanged."
           else
-            git commit -m "chore: regenerate banner"
+            git commit -m "chore: regenerate profile graphics"
             git push
           fi

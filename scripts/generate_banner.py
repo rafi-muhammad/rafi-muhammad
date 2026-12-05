@@ -342,7 +342,7 @@ def build_svg(cfg: dict, t: dict, portrait: str, portrait_chars: str) -> str:
 .mono{{font-family:'RMono',monospace}}
 .meta{{font:12.5px 'RMono',monospace;letter-spacing:1.4px;fill:{t['muted']}}}
 .greet{{font:15px 'RMono',monospace;fill:{t['muted']}}}
-.name{{font-family:'RBold',Inter,Arial,sans-serif;font-weight:800;letter-spacing:-1.6px;fill:{t['text']}}}
+.name{{font-family:'RBold',Inter,Arial,sans-serif;letter-spacing:-1.6px;fill:{t['text']}}}
 .last{{fill:{t['primary']}}}
 .prompt{{font:17px 'RMono',monospace;fill:{t['secondary']}}}
 .role{{font:17px 'RMono',monospace;fill:{t['text']}}}
