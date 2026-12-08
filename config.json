@@ -283,5 +283,36 @@
       "url": "https://rafi-muhammad.github.io/"
     }
   ],
-  "github_username": "rafi-muhammad"
+  "github_username": "rafi-muhammad",
+  "wheel": {
+    "command": "lets playy !",
+    "url": "https://rafi-muhammad.github.io/spinwheel/",
+    "accent": "#f47676",
+    "items": [
+      {
+        "label": "say hi!",
+        "color": "#f47676"
+      },
+      {
+        "label": "let's collab",
+        "color": "#f2ec96"
+      },
+      {
+        "label": "coffee?",
+        "color": "#7af09b"
+      },
+      {
+        "label": "hire me!",
+        "color": "#86b6f0"
+      },
+      {
+        "label": "ship it",
+        "color": "#dc9cf8"
+      },
+      {
+        "label": "new idea?",
+        "color": "#fca673"
+      }
+    ]
+  }
 }

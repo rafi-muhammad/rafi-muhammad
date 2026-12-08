@@ -5,12 +5,16 @@
   </picture>
 </a>
 
-<p align="center">
-  <a href="https://rafi-muhammad.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/portfolio-dark.svg"><img src="./assets/connect/portfolio-light.svg" alt="Portfolio" width="24%"></picture></a>
-  <a href="https://www.linkedin.com/in/rafimuhmd"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/linkedin-dark.svg"><img src="./assets/connect/linkedin-light.svg" alt="LinkedIn" width="24%"></picture></a>
-  <a href="mailto:rafimuhammad.work@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/email-dark.svg"><img src="./assets/connect/email-light.svg" alt="Email" width="24%"></picture></a>
-  <a href="https://wa.me/6281911691793"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/whatsapp-dark.svg"><img src="./assets/connect/whatsapp-light.svg" alt="WhatsApp" width="24%"></picture></a>
+<a href="https://rafi-muhammad.github.io/spinwheel/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/wheel-dark.svg"><img align="right" src="./assets/connect/wheel-light.svg" alt="Spin wheel" width="27%"></picture></a>
+
+<p align="left">
+  <a href="https://rafi-muhammad.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/portfolio-dark.svg"><img src="./assets/connect/portfolio-light.svg" alt="Portfolio" width="35%"></picture></a>
+  <a href="https://www.linkedin.com/in/rafimuhmd"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/linkedin-dark.svg"><img src="./assets/connect/linkedin-light.svg" alt="LinkedIn" width="35%"></picture></a>
+  <a href="mailto:rafimuhammad.work@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/email-dark.svg"><img src="./assets/connect/email-light.svg" alt="Email" width="35%"></picture></a>
+  <a href="https://wa.me/6281911691793"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/whatsapp-dark.svg"><img src="./assets/connect/whatsapp-light.svg" alt="WhatsApp" width="35%"></picture></a>
 </p>
+
+<br clear="all">
 
 <a href="https://github.com/rafi-muhammad">
   <picture>
