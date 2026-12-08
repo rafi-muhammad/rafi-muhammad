@@ -10,6 +10,7 @@ Run from the repo root:  python scripts/generate_sections.py
 from __future__ import annotations
 
 import base64
+import math
 import io
 import json
 import os
@@ -256,6 +257,102 @@ def project_svg(p: dict, t: dict, index: int, count: int) -> str:
 '''
 
 
+# ----------------------------------------------------------------- wheel ---
+WH_W, WH_H = 177, 248
+WIN2_W, WIN2_H = 167, 238
+
+
+def wheel_svg(cfg: dict, t: dict) -> str:
+    wc = cfg["wheel"]
+    items = wc["items"]
+    n = len(items)
+    seg = 360 / n
+    accent = wc.get("accent", t["primary"])
+    cx, cy, R, rim = 76, 138, 57, 9
+    total_spins, spin_t, hold_t, lead = 4, 5.0, 2.0, 1.6
+
+    # landing angles: segment idx ends centred under the pointer (3 o'clock)
+    plan, prev = [], 0.0
+    for idx, jitter in zip([4, 2, 5, 1][:total_spins], [8, -12, 6, 0]):
+        a = (90 - (idx + 0.5) * seg + jitter) % 360
+        end = prev + 1440
+        end += (a - end) % 360
+        plan.append(end); prev = end
+    plan[-1] = math.ceil(plan[-1] / 360) * 360          # loop seamlessly
+    landed = [int(((90 - r) % 360) // seg) % n for r in plan]
+    total = lead + total_spins * (spin_t + hold_t)
+
+    times, vals, splines, tt, prev = [0.0], [0.0], [], lead, 0.0
+    times.append(tt); vals.append(0.0); splines.append("0 0 1 1")
+    marks = []
+    for r in plan:
+        times.append(tt + spin_t); vals.append(r); splines.append("0.12 0.55 0.18 1")
+        times.append(tt + spin_t + hold_t); vals.append(r); splines.append("0 0 1 1")
+        marks.append((tt + spin_t, tt + spin_t + hold_t))
+        tt += spin_t + hold_t
+    kt = ";".join(f"{x / total:.5f}" for x in times)
+    vs = ";".join(f"{v:.1f} {cx} {cy}" for v in vals)
+    ks = ";".join(splines)
+
+    def pt(a, r):
+        a = math.radians(a)
+        return cx + r * math.sin(a), cy - r * math.cos(a)
+
+    segs = []
+    for i, it in enumerate(items):
+        x1, y1 = pt(i * seg, R); x2, y2 = pt((i + 1) * seg, R)
+        segs.append(f'<path d="M{cx} {cy} L{x1:.2f} {y1:.2f} A{R} {R} 0 0 1 {x2:.2f} {y2:.2f}Z" fill="{it["color"]}"/>')
+
+    # result lines, one per spin
+    outs, chars = [], ""
+    for (a, b), li in zip(marks, landed):
+        lab = items[li]["label"]; chars += lab
+        o_kt = f"0;{a / total:.5f};{b / total:.5f}"
+        outs.append(f'<g opacity="0"><animate attributeName="opacity" dur="{total}s" repeatCount="indefinite" '
+                    f'calcMode="discrete" keyTimes="{o_kt}" values="0;1;0"/>'
+                    f'<text x="18" y="228" class="out"><tspan class="arrow">→</tspan> {escape(lab)}</text></g>')
+
+    cmd = wc.get("command", "spin wheel")
+    tdefs, tbody = typewriter("w0", cmd, 34, 58, 13, total, 0.6, total - 0.6 - len(cmd) * 0.09 - 1.4, "cmd", "caret")
+    css = font_face(MONO, "WMono", cmd + chars + "~/spin$→") + f"""
+.ttl{{font:11px 'WMono',monospace;fill:#8b8f9c}}
+.cmd{{font:13px 'WMono',monospace;fill:#f4f1ea}}
+.ps{{font:13px 'WMono',monospace;fill:{t['secondary']}}}
+.out{{font:13px 'WMono',monospace;fill:#f4f1ea}}
+.arrow{{fill:{accent}}}
+.caret{{fill:{accent};animation:blink 1s steps(1) infinite}}
+.tick{{transform-box:fill-box;transform-origin:right center;animation:tick .5s ease-in-out infinite alternate}}
+@keyframes blink{{0%{{opacity:1}}50%{{opacity:0}}}}
+@keyframes tick{{from{{transform:rotate(-5deg)}}to{{transform:rotate(3deg)}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}"""
+    tip_x = cx + R - 5
+    base_x = cx + R + rim + 13
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WH_W}" height="{WH_H}" viewBox="0 0 {WH_W} {WH_H}" role="img" aria-label="spin wheel">
+<title>spin wheel</title>
+<style>{css}</style>
+<defs>{tdefs}<clipPath id="win"><rect x="1" y="1" width="{WIN2_W}" height="{WIN2_H}" rx="12"/></clipPath></defs>
+<rect x="9" y="9" width="{WIN2_W}" height="{WIN2_H}" rx="12" fill="{accent}"/>
+<rect x="1" y="1" width="{WIN2_W}" height="{WIN2_H}" rx="12" fill="{t.get('terminal', '#17171c')}" stroke="{t['border']}" stroke-width="2"/>
+<g clip-path="url(#win)">
+<rect x="1" y="1" width="{WIN2_W}" height="27" fill="#ffffff" fill-opacity=".06"/>
+<line x1="1" y1="28" x2="{WIN2_W + 1}" y2="28" stroke="#ffffff" stroke-opacity=".08"/>
+</g>
+<circle cx="17" cy="15" r="4.2" fill="#ff5f57"/><circle cx="31" cy="15" r="4.2" fill="#febc2e"/><circle cx="45" cy="15" r="4.2" fill="#28c840"/>
+<text x="{(WIN2_W + 1) / 2 + 22:.1f}" y="19" text-anchor="middle" class="ttl">~/spin</text>
+<text x="18" y="58" class="ps">$</text>
+{tbody}
+<circle cx="{cx}" cy="{cy}" r="{R + rim}" fill="#0a0d16"/>
+<g><animateTransform attributeName="transform" type="rotate" calcMode="spline" dur="{total}s" repeatCount="indefinite" keyTimes="{kt}" values="{vs}" keySplines="{ks}"/>
+{''.join(segs)}
+</g>
+<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="{cx}" cy="{cy}" r="15" fill="#ffffff"/><circle cx="{cx}" cy="{cy}" r="9" fill="#0a0d16"/>
+<path class="tick" d="M{tip_x} {cy} L{base_x} {cy - 12} L{base_x} {cy + 12}Z" fill="#22c55e" stroke="#0a0d16" stroke-width="3.5" stroke-linejoin="round"/>
+{''.join(outs)}
+</svg>
+'''
+
+
 def main() -> None:
     with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as f:
         cfg = json.load(f)
@@ -267,12 +364,15 @@ def main() -> None:
             path = os.path.join(ROOT, "assets", "connect", f"{item['id']}-{mode}.svg")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(connect_svg(item, t, i))
+        if cfg.get("wheel"):
+            with open(os.path.join(ROOT, "assets", "connect", f"wheel-{mode}.svg"), "w", encoding="utf-8") as f:
+                f.write(wheel_svg(cfg, t))
         projects = cfg.get("projects", [])
         for i, p in enumerate(projects):
             path = os.path.join(ROOT, "assets", "projects", f"{p['id']}-{mode}.svg")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(project_svg(p, t, i, len(projects)))
-    print(f"[OK] {len(cfg.get('connect', []))} connect buttons, {len(cfg.get('projects', []))} project cards (light + dark)")
+    print(f"✓ {len(cfg.get('connect', []))} connect buttons, {len(cfg.get('projects', []))} project cards (light + dark)")
 
 
 if __name__ == "__main__":
