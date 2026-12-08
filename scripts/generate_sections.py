@@ -71,7 +71,7 @@ def image_data_uri(path: str, box: tuple[int, int]) -> str:
 
 
 # --------------------------------------------------------------- connect ---
-CW, CH = 232, 124           # svg size (window + offset shadow)
+CW, CH = 232, 140           # svg size (window + offset shadow)
 WIN_W, WIN_H = 222, 114
 
 
@@ -258,8 +258,8 @@ def project_svg(p: dict, t: dict, index: int, count: int) -> str:
 
 
 # ----------------------------------------------------------------- wheel ---
-WH_W, WH_H = 177, 248
-WIN2_W, WIN2_H = 167, 238
+WH_W, WH_H = 177, 280
+WIN2_W, WIN2_H = 167, 254
 
 
 def wheel_svg(cfg: dict, t: dict) -> str:
@@ -268,7 +268,7 @@ def wheel_svg(cfg: dict, t: dict) -> str:
     n = len(items)
     seg = 360 / n
     accent = wc.get("accent", t["primary"])
-    cx, cy, R, rim = 76, 138, 57, 9
+    cx, cy, R, rim = 76, 141, 57, 9
     total_spins, spin_t, hold_t, lead = 4, 5.0, 2.0, 1.6
 
     # landing angles: segment idx ends centred under the pointer (3 o'clock)
@@ -310,7 +310,7 @@ def wheel_svg(cfg: dict, t: dict) -> str:
         o_kt = f"0;{a / total:.5f};{b / total:.5f}"
         outs.append(f'<g opacity="0"><animate attributeName="opacity" dur="{total}s" repeatCount="indefinite" '
                     f'calcMode="discrete" keyTimes="{o_kt}" values="0;1;0"/>'
-                    f'<text x="18" y="228" class="out"><tspan class="arrow">→</tspan> {escape(lab)}</text></g>')
+                    f'<text x="18" y="236" class="out"><tspan class="arrow">→</tspan> {escape(lab)}</text></g>')
 
     cmd = wc.get("command", "spin wheel")
     tdefs, tbody = typewriter("w0", cmd, 34, 58, 13, total, 0.6, total - 0.6 - len(cmd) * 0.09 - 1.4, "cmd", "caret")

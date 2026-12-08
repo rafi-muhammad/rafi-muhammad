@@ -6,11 +6,11 @@
 </a>
 
 <p align="left">
-  <a href="https://rafi-muhammad.github.io/spinwheel/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/wheel-dark.svg"><img align="right" src="./assets/connect/wheel-light.svg" alt="Lets play: spin wheel" width="27%"></picture></a>
-  <a href="https://rafi-muhammad.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/portfolio-dark.svg"><img align="top" src="./assets/connect/portfolio-light.svg" alt="Portfolio" width="35.5%"></picture></a>
-  <a href="https://www.linkedin.com/in/rafimuhmd"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/linkedin-dark.svg"><img align="top" src="./assets/connect/linkedin-light.svg" alt="LinkedIn" width="35.5%"></picture></a>
-  <a href="mailto:rafimuhammad.work@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/email-dark.svg"><img align="top" src="./assets/connect/email-light.svg" alt="Email" width="35.5%"></picture></a>
-  <a href="https://wa.me/6281911691793"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/whatsapp-dark.svg"><img align="top" src="./assets/connect/whatsapp-light.svg" alt="WhatsApp" width="35.5%"></picture></a>
+  <a href="https://rafi-muhammad.github.io/spinwheel/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/wheel-dark.svg"><img align="right" src="./assets/connect/wheel-light.svg" alt="Lets play: spin wheel" width="24.8%"></picture></a>
+  <a href="https://www.linkedin.com/in/rafimuhmd"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/linkedin-dark.svg"><img align="right" src="./assets/connect/linkedin-light.svg" alt="LinkedIn" width="32.5%"></picture></a>
+  <a href="https://rafi-muhammad.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/portfolio-dark.svg"><img align="right" src="./assets/connect/portfolio-light.svg" alt="Portfolio" width="32.5%"></picture></a>
+  <a href="https://wa.me/6281911691793"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/whatsapp-dark.svg"><img align="right" src="./assets/connect/whatsapp-light.svg" alt="WhatsApp" width="32.5%"></picture></a>
+  <a href="mailto:rafimuhammad.work@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/email-dark.svg"><img align="right" src="./assets/connect/email-light.svg" alt="Email" width="32.5%"></picture></a>
 </p>
 
 <br clear="all">
